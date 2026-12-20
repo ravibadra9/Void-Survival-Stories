@@ -1,0 +1,107 @@
+MASTER INSTRUCTIONS FOR THE VIDEO AGENT
+Project: "Life Inside Apollo 13's Freezing Lifeboat", first 3 minutes. A documentary recreation of the 1970 flight.
+
+WORK IN 3 STAGES. STOP AFTER STAGE 1 AND STAGE 2 AND WAIT FOR "APPROVED".
+
+RULES FOR EVERY IMAGE AND CLIP
+- 16:9, photorealistic, 1970s spaceflight, natural film grain, realistic lighting.
+- Never show a recognisable face. Astronauts are seen from behind, in shadow, or as shoulders and arms.
+- No text, no numbers that can be read, no logos, no flags, no captions.
+- Clips: no dialogue, no music. One slow camera move and one main action only. No walking, no fine finger work.
+- Attach the listed ASSET images as reference. Maximum 3 per generation.
+
+==================== STAGE 1: ASSETS (images) ====================
+Save each with exactly this name. Show all 8, then STOP.
+
+ASSET: CSM-ODYSSEY
+Reference of the Apollo command and service module: a silver-grey conical capsule joined to a long silver cylinder with a large bell engine at the back and small thruster clusters on the sides, full craft, three-quarter view, black background.
+
+ASSET: LM-AQUARIUS
+Reference of the Apollo lunar module: angular grey upper cabin with two small triangular windows, gold foil lower stage, four thin legs with round footpads, full craft, black background.
+
+ASSET: STACK
+The two craft docked nose to nose: CSM-ODYSSEY joined to LM-AQUARIUS, full side view, black background. Attach CSM-ODYSSEY and LM-AQUARIUS.
+
+ASSET: STACK-DAMAGED
+The same as STACK, but one whole side panel of the service module cylinder is missing, showing torn foil, tanks and wires. Attach STACK.
+
+ASSET: CABIN-ODYSSEY
+Interior of the Apollo command module: three couches, grey instrument panels full of round gauges and toggle switches, small windows, warm dim light, empty.
+
+ASSET: CABIN-AQUARIUS
+Interior of the Apollo lunar module: very cramped, grey walls, two small triangular windows, circuit breaker panels, no seats, one round hatch overhead, empty.
+
+ASSET: CREW
+Back view reference of one astronaut in a white 1970 flight coverall with short hair, floating, face not visible, plain grey background.
+
+ASSET: CONTROL-ROOM
+1970 mission control room seen from the back row: green-grey consoles with round screens, men in white shirts and headsets seen from behind, large wall map screen, no readable text.
+
+==================== STAGE 2: START FRAMES (one still per shot) ====================
+Make each still, name it C01-FRAME and so on. Show all, then STOP.
+
+==================== STAGE 3: VIDEO (image to video) ====================
+Animate each approved FRAME with its VIDEO prompt, using that frame as the first frame. Name the clip C01 and so on.
+
+C01 | 8 seconds | assets: STACK-DAMAGED
+FRAME: STACK-DAMAGED drifting in black space, a pale cloud of gas leaking from the open side, the Moon small behind.
+VIDEO: The craft slowly rotates while the gas cloud keeps spreading; camera pushes in gently.
+
+C02 | 6 seconds | assets: CABIN-ODYSSEY, CREW
+FRAME: CABIN-ODYSSEY with red and amber warning lamps lit, CREW seen from behind in the foreground.
+VIDEO: Warning lamps blink, the cabin light flickers, CREW floats very slightly.
+
+C03 | 8 seconds | no assets
+FRAME: A Saturn V rocket on its launch pad in Florida, engines just ignited, clouds of smoke, afternoon light.
+VIDEO: The rocket rises slowly past the tower, flames and smoke billowing; camera tilts up.
+
+C04 | 6 seconds | assets: STACK
+FRAME: STACK flying through calm black space, blue Earth small in the distance.
+VIDEO: Slow sideways camera drift, sunlight sliding over the metal.
+
+C05 | 6 seconds | assets: CONTROL-ROOM
+FRAME: CONTROL-ROOM during a quiet shift, coffee cups on consoles.
+VIDEO: Slow dolly forward between the consoles; screens glow and flicker.
+
+C06 | 6 seconds | assets: CABIN-ODYSSEY, CREW
+FRAME: CREW seen from behind, one arm reaching toward the switch panel of CABIN-ODYSSEY.
+VIDEO: The arm rises a little and stops at the panel; slow push in toward the switches.
+
+C07 | 6 seconds | assets: STACK
+FRAME: Close view of the side of the service module of STACK, panel still closed.
+VIDEO: A sudden bright burst from inside, the panel tears away and tumbles into space, debris scatters.
+
+C08 | 8 seconds | assets: STACK-DAMAGED
+FRAME: Close view of the open damaged bay with gas rushing out.
+VIDEO: Gas jets outward, small flakes of foil drift past, camera slowly pulls back.
+
+C09 | 6 seconds | assets: CABIN-ODYSSEY, CREW
+FRAME: CREW from behind looking through a small window, white haze outside.
+VIDEO: The haze swirls outside the window; CREW leans slightly closer.
+
+C10 | 6 seconds | assets: CABIN-AQUARIUS, CREW
+FRAME: CREW seen from behind floating head first into the round tunnel hatch.
+VIDEO: CREW glides slowly through the hatch; camera follows.
+
+C11 | 6 seconds | assets: CABIN-AQUARIUS, CREW
+FRAME: CABIN-AQUARIUS crowded with three copies of CREW, all seen from behind or in shadow.
+VIDEO: The three float very gently in the cramped space; slow camera push.
+
+C12 | 6 seconds | assets: CABIN-AQUARIUS
+FRAME: Close view of a triangular window and breaker panel covered in water droplets, cold blue light.
+VIDEO: Droplets gather and slide, a faint breath mist drifts across the frame.
+
+C13 | 6 seconds | assets: STACK-DAMAGED
+FRAME: STACK-DAMAGED small above the grey cratered far side of the Moon.
+VIDEO: The craft glides forward over the craters; the Moon surface turns slowly.
+
+C14 | 6 seconds | assets: CABIN-ODYSSEY
+FRAME: CABIN-ODYSSEY almost completely dark, only a little window light on the panels.
+VIDEO: The last panel lamps switch off one by one; window light drifts across.
+
+C15 | 8 seconds | assets: CABIN-AQUARIUS, CREW
+FRAME: One amber warning lamp glowing on a panel in CABIN-AQUARIUS, CREW shoulder in the foreground, dim blue light.
+VIDEO: The lamp starts blinking; slow push in toward the lamp.
+
+==================== DELIVERY ====================
+One zip with: the 8 assets and the 15 clips, each file named exactly as above (for example C01.mp4).

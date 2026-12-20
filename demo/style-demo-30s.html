@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>30s Style Demo - Life Inside a Space Station</title>
+<style>
+  body{margin:0;background:#000;color:#ccc;font:14px Arial,sans-serif;display:flex;flex-direction:column;align-items:center;gap:10px}
+  canvas{width:min(100vw,calc((100vh - 60px)*16/9));aspect-ratio:16/9}
+  button{padding:8px 18px;border:0;border-radius:4px;background:#f57c1f;color:#fff;font-weight:bold;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<div><button id="play">Play with voice</button> <button id="mute">Play silent</button></div>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d'),W=1280,H=720,DUR=30;
+const ORANGE='#f57c1f',CYAN='#5fe3ff';
+const clamp=v=>Math.max(0,Math.min(1,v)), ease=v=>1-Math.pow(1-clamp(v),3);
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const stars=Array.from({length:380},()=>[rnd()*W,rnd()*H,rnd()*1.5+.2,rnd()]);
+const clouds=Array.from({length:240},()=>[rnd(),rnd(),rnd()*90+20,rnd()*.16+.03]);
+
+const LINES=[
+ [0,6,'Four hundred kilometres above your head, people are waking up right now.'],
+ [6,11,'Today, the sun will rise for them sixteen times.'],
+ [11,17,'This is the International Space Station. Someone has lived here every day since November 2000.'],
+ [17,24,'Outside this thin metal wall, there is no air, no water, and no way to walk home.'],
+ [24,30,'So everything depends on one chain. Break a single link, and what would you do?']
+];
+
+function text(s,x,y,size,color='#fff',align='left',weight=800,spacing=0){
+  g.font=`${weight} ${size}px "Arial Narrow",Montserrat,Arial,sans-serif`;g.fillStyle=color;g.textAlign=align;g.textBaseline='middle';
+  g.letterSpacing=spacing+'px';g.fillText(s,x,y);g.letterSpacing='0px';
+}
+function space(t){
+  const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#01030a');gr.addColorStop(1,'#071427');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  for(const [x,y,r,p] of stars){g.globalAlpha=.35+.5*Math.abs(Math.sin(t+p*9));g.fillStyle='#fff';g.fillRect((x-t*3+W)%W,y,r,r)}
+  g.globalAlpha=1;
+}
+function earth(t,cy,sun){
+  const R=1900,cx=W/2;
+  const atm=g.createRadialGradient(cx,cy,R-10,cx,cy,R+70);atm.addColorStop(0,'rgba(110,200,255,.95)');atm.addColorStop(1,'rgba(40,120,255,0)');
+  g.fillStyle=atm;g.beginPath();g.arc(cx,cy,R+70,0,7);g.fill();
+  g.save();g.beginPath();g.arc(cx,cy,R,0,7);g.clip();
+  const sea=g.createLinearGradient(0,cy-R,0,H);sea.addColorStop(0,'#3d8fd1');sea.addColorStop(.5,'#0f4a80');sea.addColorStop(1,'#06223f');
+  g.fillStyle=sea;g.fillRect(0,0,W,H);
+  for(const [u,v,r,a] of clouds){const x=((u*1800-t*14)%1800+1800)%1800-260,y=cy-R+v*v*560+8;
+    g.fillStyle=`rgba(255,255,255,${a})`;g.beginPath();g.ellipse(x,y,r*(.6+v),r*.14*(.4+v*1.6),0,0,7);g.fill()}
+  g.restore();
+  if(sun>0){const sx=890,sy=cy-R+55-sun*60;const s=g.createRadialGradient(sx,sy,0,sx,sy,340*sun+1);
+    s.addColorStop(0,'rgba(255,255,240,1)');s.addColorStop(.08,'rgba(255,214,140,.9)');s.addColorStop(1,'rgba(255,130,40,0)');
+    g.fillStyle=s;g.fillRect(0,0,W,H);g.fillStyle='rgba(255,210,150,.5)';g.fillRect(sx-520*sun,sy-1.5,1040*sun,3)}
+}
+function panel(x,y,w,h){
+  const gr=g.createLinearGradient(x,y,x+w,y+h);gr.addColorStop(0,'#b97a2e');gr.addColorStop(1,'#5a3311');g.fillStyle=gr;g.fillRect(x,y,w,h);
+  g.strokeStyle='rgba(255,220,160,.45)';g.lineWidth=1;
+  for(let i=0;i<=w;i+=9){g.beginPath();g.moveTo(x+i,y);g.lineTo(x+i,y+h);g.stroke()}
+  g.strokeRect(x,y,w,h);
+}
+function cyl(x,y,w,h){
+  const gr=g.createLinearGradient(0,y,0,y+h);gr.addColorStop(0,'#f4f7fb');gr.addColorStop(.55,'#9aa6b5');gr.addColorStop(1,'#3d4756');
+  g.fillStyle=gr;g.beginPath();g.roundRect(x,y,w,h,h*.28);g.fill();
+  g.fillStyle='rgba(40,50,70,.5)';for(let i=x+w*.25;i<x+w-10;i+=w*.25)g.fillRect(i,y+3,3,h-6);
+}
+function station(x,y,s,rot){
+  g.save();g.translate(x,y);g.rotate(rot);g.scale(s,s);
+  g.fillStyle='#cfd6df';g.fillRect(-330,-5,660,10);
+  for(const px of [-320,-255,205,270]){panel(px,-175,50,155);panel(px,20,50,155)}
+  cyl(-150,-24,120,48);cyl(-35,-30,105,60);cyl(65,-22,95,44);cyl(-20,25,44,95);
+  g.fillStyle='#e8edf3';g.fillRect(-90,30,55,85);g.fillRect(75,-95,48,70);
+  g.restore();
+}
+function locationTag(p,title,sub,t){
+  g.save();g.globalAlpha=ease(p);const x=70-(1-ease(p))*60,y=510;
+  g.fillStyle='rgba(10,20,35,.75)';g.beginPath();g.arc(x+45,y-75,44,0,7);g.fill();
+  g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=1.5;for(const r of [44,28,12]){g.beginPath();g.arc(x+45,y-75,r,0,7);g.stroke()}
+  g.strokeStyle=ORANGE;g.lineWidth=3;g.beginPath();g.moveTo(x+45,y-75);g.lineTo(x+45+Math.cos(t*2.4)*42,y-75+Math.sin(t*2.4)*42);g.stroke();
+  g.fillStyle=ORANGE;g.beginPath();g.arc(x+10,y,10,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(x+10,y,4,0,7);g.fill();
+  text(title,x+30,y,36);
+  g.font='700 21px Arial';const w=g.measureText(sub).width+24;g.fillStyle=ORANGE;g.fillRect(x+30,y+25,w,32);text(sub,x+42,y+42,21);
+  g.restore();
+}
+function chip(p,label,x,y){
+  g.save();g.globalAlpha=ease(p);g.font='italic 800 26px Arial';const w=g.measureText(label).width+34;
+  g.beginPath();g.rect(x,y,w*ease(p),44);g.clip();g.fillStyle=ORANGE;g.fillRect(x,y,w,44);g.fillStyle='#fff';g.fillRect(x,y,5,44);
+  g.font='italic 800 26px Arial';g.textAlign='left';g.textBaseline='middle';g.fillStyle='#fff';g.fillText(label,x+19,y+23);g.restore();
+}
+function brackets(p){
+  g.strokeStyle=`rgba(255,255,255,${.8*ease(p)})`;g.lineWidth=3;const m=42+(1-ease(p))*50,l=46;
+  for(const [x,y,dx,dy] of [[m,m,1,1],[W-m,m,-1,1],[m,H-m,1,-1],[W-m,H-m,-1,-1]]){g.beginPath();g.moveTo(x+dx*l,y);g.lineTo(x,y);g.lineTo(x,y+dy*l);g.stroke()}
+}
+function grid(t){
+  g.fillStyle='#03101f';g.fillRect(0,0,W,H);
+  g.strokeStyle='rgba(70,160,255,.18)';g.lineWidth=1;
+  for(let i=-20;i<=20;i++){g.beginPath();g.moveTo(640+i*30,330);g.lineTo(640+i*170,H);g.stroke()}
+  for(let i=0;i<9;i++){const y=330+Math.pow((i+(t*.3)%1)/9,2)*390;g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+}
+function cutaway(t,p){
+  grid(t);g.save();g.translate(640,330);g.scale(.92+p*.12,.92+p*.12);
+  g.shadowColor=CYAN;g.shadowBlur=18;g.strokeStyle=CYAN;g.lineWidth=3;g.fillStyle='rgba(30,110,170,.18)';
+  const mods=[[-430,-85,250,170],[-165,-110,330,220],[180,-85,250,170]];
+  mods.forEach(([x,y,w,h],i)=>{g.globalAlpha=ease(p*4-i*.6);g.beginPath();g.roundRect(x,y,w,h,45);g.fill();g.stroke();
+    g.lineWidth=1.2;for(let k=x+35;k<x+w-20;k+=45){g.beginPath();g.ellipse(k,y+h/2,13,h/2,0,0,7);g.stroke()}g.lineWidth=3});
+  g.globalAlpha=ease(p*3-1);
+  g.shadowColor=ORANGE;g.strokeStyle=ORANGE;g.setLineDash([16,12]);g.lineDashOffset=-t*60;
+  g.beginPath();g.moveTo(-400,30);g.lineTo(-180,30);g.lineTo(-120,-40);g.lineTo(100,-40);g.lineTo(170,30);g.lineTo(400,30);g.stroke();g.setLineDash([]);
+  for(const x of [-300,0,300]){g.fillStyle=ORANGE;g.beginPath();g.arc(x,x?30:-40,9+Math.sin(t*5+x)*2,0,7);g.fill()}
+  g.restore();
+  [['AIR',335,160],['WATER',640,130],['POWER',950,160]].forEach(([s,x,y],i)=>{const a=ease(p*3.5-1-i*.35);g.globalAlpha=a;
+    g.fillStyle='#fff';g.fillRect(x-70,y-21,140,42);text(s,x,y+1,24,'#0a1a2c','center');g.fillRect(x-1,y+21,2,55*a);g.globalAlpha=1});
+}
+function chain(t,p){
+  grid(t);const cx=640,cy=330,rx=360,ry=170;
+  g.save();g.shadowColor=CYAN;g.shadowBlur=30;g.strokeStyle=CYAN;g.lineWidth=16;g.beginPath();g.ellipse(cx,cy,rx,ry,0,-Math.PI/2,-Math.PI/2+Math.PI*2*ease(p*2.2));g.stroke();
+  [['SUNLIGHT',-Math.PI/2,'#ffd45e'],['POWER',0,ORANGE],['WATER',Math.PI/2,'#4db8ff'],['AIR',Math.PI,'#d9f6ff']].forEach(([s,a,c],i)=>{
+    const k=ease(p*5-i*.8),x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry;g.globalAlpha=k;g.shadowColor=c;g.fillStyle='#0b2038';g.strokeStyle=c;g.lineWidth=4;
+    g.beginPath();g.arc(x,y,62*k+1,0,7);g.fill();g.stroke();g.fillStyle=c;g.beginPath();g.arc(x,y-12,15,0,7);g.fill();text(s,x,y+27,20,'#fff','center')});
+  g.restore();g.globalAlpha=1;
+  const end=ease((p-.62)*5);if(end>0){g.globalAlpha=end;text('WOULD YOU STAY?',cx,cy,54,'#fff','center',900,3);g.globalAlpha=1}
+}
+function caption(s){
+  g.font='700 27px Arial';const words=s.split(' '),rows=[''];
+  for(const w of words){const n=(rows[rows.length-1]+' '+w).trim();if(g.measureText(n).width>900)rows.push(w);else rows[rows.length-1]=n}
+  rows.forEach((r,i)=>{const y=H-62-(rows.length-1-i)*38;g.textAlign='center';g.textBaseline='middle';g.lineWidth=6;g.strokeStyle='rgba(0,0,0,.85)';g.lineJoin='round';g.font='700 27px Arial';g.strokeText(r,W/2,y);g.fillStyle='#fff';g.fillText(r,W/2,y)});
+}
+function draw(t){
+  g.globalAlpha=1;g.clearRect(0,0,W,H);
+  if(t<6){space(t);earth(t,2400,0);station(690+t*9,290-t*3,.82+t*.025,-.12+t*.008);locationTag((t-.6)*2,'LOW EARTH ORBIT','400 km above home',t)}
+  else if(t<11){const p=(t-6)/5;space(t);g.save();g.translate(640,360);g.scale(1+p*.07,1+p*.07);g.translate(-640,-360);earth(t,2420,ease(p*1.2));station(360,250,.45,.08);g.restore();
+    brackets((t-6)*2);chip((t-6.3)*2.5,'One day, many mornings',80,75);
+    const n=Math.round(16*ease((t-7.3)/1.6));if(t>7.3){g.shadowColor='#000';g.shadowBlur=30;text(String(n),640,300,230,'#fff','center',900);text('SUNRISES A DAY',640,440,44,'#fff','center',800,8);g.shadowBlur=0}}
+  else if(t<17){const p=(t-11)/6;space(t);earth(t,2560,0);station(640,370,1.35-p*.22,-.03);
+    const a=ease((t-12)*1.6);g.fillStyle=`rgba(2,8,18,${.55*a})`;g.fillRect(0,0,W,H);g.globalAlpha=a;
+    text('LOW EARTH ORBIT',640,255,22,ORANGE,'center',800,8);text('SPACE STATION',640,335,104,'#fff','center',900,8-4*a+2);
+    g.fillStyle=ORANGE;g.fillRect(640-300*a,400,600*a,4);text('Crewed without a break since November 2000',640,440,28,'#fff','center',500);g.globalAlpha=1;brackets(a)}
+  else if(t<24){cutaway(t,(t-17)/7);brackets((t-17)*2);chip((t-18)*2.5,'Only a thin metal wall',80,620-570)}
+  else chain(t,(t-24)/6);
+  for(const [a,b,s] of LINES)if(t>=a&&t<b)caption(s);
+  for(const cut of [0,6,11,17,24]){const d=Math.abs(t-cut);if(d<.22){g.fillStyle=`rgba(0,0,0,${1-d/.22})`;g.fillRect(0,0,W,H)}}
+}
+let start=null,raf,spoken=-1,voice=false;
+function frame(now){
+  start??=now;const t=Math.min(DUR-.25,(now-start)/1000);draw(t);
+  const i=LINES.findIndex(([a,b])=>t>=a&&t<b);
+  if(voice&&i!==spoken){spoken=i;const u=new SpeechSynthesisUtterance(LINES[i][2]);u.lang='en-US';u.rate=1.08;speechSynthesis.speak(u)}
+  if(t<DUR-.25)raf=requestAnimationFrame(frame);
+}
+function run(v){cancelAnimationFrame(raf);speechSynthesis.cancel();voice=v;start=null;spoken=-1;raf=requestAnimationFrame(frame)}
+document.getElementById('play').onclick=()=>run(true);
+document.getElementById('mute').onclick=()=>run(false);
+draw(4);
+</script>
+</body>
+</html>

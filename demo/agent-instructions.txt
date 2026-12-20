@@ -1,0 +1,92 @@
+MASTER INSTRUCTIONS FOR THE VIDEO AGENT
+
+You are making the first minute of a documentary called "Life Inside a Space Station".
+Work in two stages, in this order.
+
+STAGE 1: CREATE THE ASSETS (images only, no video yet)
+1. Generate the 6 images below, 16:9, one image per asset.
+2. Save each image as an asset (ingredient) with exactly the name given. Do not rename.
+3. When all 6 are ready, show them to me and STOP. Wait until I reply "APPROVED".
+
+STAGE 2: CREATE THE VIDEO CLIPS (only after "APPROVED")
+1. Make the 9 clips below in order, one at a time.
+2. For each clip, attach the assets listed under USE ASSETS as reference images. A name in the text is not enough, the image must be attached. Attach no other asset.
+3. Use exactly the DURATION given, 16:9.
+4. The attached asset must look the same in every clip: same face, hair, clothes, colours and shape. If it changes, regenerate that clip.
+5. No dialogue, no music, no subtitles, no text, no logos in any clip.
+6. Name each finished clip with its clip name.
+
+==================== STAGE 1: ASSET IMAGES ====================
+
+IMAGE 1
+ASSET NAME: STATION-AURA
+PROMPT: Reference sheet of STATION-AURA, a realistic orbital space station: a long silver truss, four pairs of long copper-gold solar panels, a central chain of white cylindrical modules, two flat white radiator panels, one round observation dome under the middle module. Full station visible, three-quarter view, plain black background, soft studio light, photorealistic, sharp detail. No text, no logos, no flags.
+
+IMAGE 2
+ASSET NAME: ASTRONAUT-MAYA
+PROMPT: Character reference sheet of ASTRONAUT-MAYA, a fictional woman astronaut, 34 years old, warm brown skin, short black bob haircut, small mole on left cheek, calm brown eyes, navy blue crew polo shirt with an orange collar stripe, khaki cargo trousers, grey socks, black wristwatch on left wrist. Same person shown in front view, side view, back view and face close-up, plain light grey background, photorealistic. No text, no logos, no flags.
+
+IMAGE 3
+ASSET NAME: HAB-MODULE-ONE
+PROMPT: Reference image of HAB-MODULE-ONE, the inside of a space station module: narrow square corridor, white padded wall panels, blue handrails, bundles of cables, laptops on metal arms, one round window at the far end, cool white light strips. Empty, no people, wide angle, photorealistic. No text, no logos.
+
+IMAGE 4
+ASSET NAME: SLEEP-BAG-BLUE
+PROMPT: Reference image of SLEEP-BAG-BLUE, a royal blue padded astronaut sleeping bag with orange zipper, two arm openings and four black straps, fixed upright inside a small white crew cabin with a tiny warm reading lamp. Empty, photorealistic. No text, no logos.
+
+IMAGE 5
+ASSET NAME: WATER-UNIT-W1
+PROMPT: Reference image of WATER-UNIT-W1, a water recycling rack for a space station: a tall white metal cabinet, three clear cylindrical tanks with blue liquid, steel pipes, two round pressure gauges, one green indicator light. Front three-quarter view, plain dark background, photorealistic. No text, no logos.
+
+IMAGE 6
+ASSET NAME: OXY-UNIT-O2
+PROMPT: Reference image of OXY-UNIT-O2, an oxygen generator rack for a space station: a tall grey metal cabinet with a transparent central chamber full of fine bubbles, orange pipes, a round vent grille at the top, one blue indicator light. Front three-quarter view, plain dark background, photorealistic. No text, no logos.
+
+Now show me all 6 images and wait for APPROVED.
+
+==================== STAGE 2: VIDEO CLIPS ====================
+
+CLIP NAME: shot-01a
+DURATION: 6 seconds
+USE ASSETS: ASTRONAUT-MAYA, SLEEP-BAG-BLUE
+PROMPT: Slow push-in. ASTRONAUT-MAYA sleeps inside SLEEP-BAG-BLUE in a dark crew cabin, arms floating gently in zero gravity, the warm lamp slowly turning on. Cinematic documentary, photorealistic, 16:9. Keep ASTRONAUT-MAYA and SLEEP-BAG-BLUE exactly as in the reference images. No dialogue, no music, no text on screen.
+
+CLIP NAME: shot-01b
+DURATION: 4 seconds
+USE ASSETS: ASTRONAUT-MAYA, SLEEP-BAG-BLUE
+PROMPT: Extreme close-up of ASTRONAUT-MAYA inside SLEEP-BAG-BLUE as she opens her eyes, warm lamp light on her face. Still camera, photorealistic, 16:9. Keep ASTRONAUT-MAYA and SLEEP-BAG-BLUE exactly as in the reference images. No dialogue, no music, no text on screen.
+
+CLIP NAME: shot-02
+DURATION: 8 seconds
+USE ASSETS: STATION-AURA
+PROMPT: Wide aerial orbit shot. STATION-AURA glides above Earth, blue oceans and white clouds moving fast below, camera slowly circling the station. Cinematic documentary, photorealistic, hard sunlight, 16:9. Keep STATION-AURA exactly as in the reference image. No dialogue, no music, no text on screen.
+
+CLIP NAME: shot-03
+DURATION: 8 seconds
+USE ASSETS: STATION-AURA
+PROMPT: STATION-AURA in silhouette as the sun rises over the curved edge of Earth, a thin blue atmosphere turning orange, golden light sweeping across the solar panels of STATION-AURA. Slow camera drift, photorealistic, 16:9. Keep STATION-AURA exactly as in the reference image. No dialogue, no music, no text on screen.
+
+CLIP NAME: shot-04
+DURATION: 8 seconds
+USE ASSETS: ASTRONAUT-MAYA, SLEEP-BAG-BLUE, HAB-MODULE-ONE
+PROMPT: ASTRONAUT-MAYA unzips SLEEP-BAG-BLUE and floats out of her cabin into HAB-MODULE-ONE, catching a blue handrail with her left hand. Smooth tracking shot, natural zero gravity movement, photorealistic, 16:9. Keep all three exactly as in the reference images. No dialogue, no music, no text on screen.
+
+CLIP NAME: shot-05
+DURATION: 6 seconds
+USE ASSETS: ASTRONAUT-MAYA, HAB-MODULE-ONE
+PROMPT: ASTRONAUT-MAYA floats down HAB-MODULE-ONE toward the round window, a small notebook drifting beside her, then looks out at Earth. Camera follows from behind, photorealistic, 16:9. Keep ASTRONAUT-MAYA and HAB-MODULE-ONE exactly as in the reference images. No dialogue, no music, no text on screen.
+
+CLIP NAME: shot-06
+DURATION: 8 seconds
+USE ASSETS: WATER-UNIT-W1, ASTRONAUT-MAYA, HAB-MODULE-ONE
+PROMPT: Inside HAB-MODULE-ONE, ASTRONAUT-MAYA checks the gauges of WATER-UNIT-W1, then a round drop of clear water floats past the camera in sharp focus. Slow macro move, photorealistic, 16:9. Keep all three exactly as in the reference images. No dialogue, no music, no text on screen.
+
+CLIP NAME: shot-07
+DURATION: 8 seconds
+USE ASSETS: OXY-UNIT-O2
+PROMPT: Technical cutaway view of OXY-UNIT-O2 on a dark navy grid background, the cabinet turns transparent, glowing blue water flows in and splits into rising bubbles. Slow orbit camera, 3D engineering visualisation, 16:9. Keep the shape of OXY-UNIT-O2 exactly as in the reference image. No dialogue, no music, no text on screen.
+
+CLIP NAME: shot-08
+DURATION: 8 seconds
+USE ASSETS: ASTRONAUT-MAYA, HAB-MODULE-ONE
+PROMPT: The white lights in HAB-MODULE-ONE flicker and turn to a pulsing red warning glow. ASTRONAUT-MAYA turns sharply toward the camera, alert. Fast push-in to her face, photorealistic, 16:9. Keep ASTRONAUT-MAYA and HAB-MODULE-ONE exactly as in the reference images. No dialogue, no music, no text on screen.
